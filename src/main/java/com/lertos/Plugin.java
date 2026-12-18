@@ -10,6 +10,8 @@ import net.runelite.client.callback.RenderCallbackManager;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.plugins.PluginDescriptor;
+import com.google.inject.Provides;
+import net.runelite.client.config.ConfigManager;
 
 @Slf4j
 @PluginDescriptor(
@@ -42,11 +44,33 @@ public class Plugin extends net.runelite.client.plugins.Plugin implements Render
 		renderCallbackManager.unregister(this);
 	}
 
+	private static final int IN_WILDERNESS = 5963;
+
+	private boolean isInWilderness()
+	{
+		return client.getVarbitValue(IN_WILDERNESS) == 1;
+	}
+
+	private boolean isInPvpWorld()
+	{
+		return WorldType.isPvpWorld(client.getWorldType());
+	}
+
+	private boolean isInPvpArea()
+	{
+		return isInWilderness() || isInPvpWorld();
+	}
+
 	@Override
 	public boolean addEntity(Renderable renderable, boolean ui)
 	{
 		// Always render non-player entities
 		if (!(renderable instanceof Player))
+		{
+			return true;
+		}
+
+		if (config.disableInPvp() && isInPvpArea())
 		{
 			return true;
 		}
@@ -60,6 +84,16 @@ public class Plugin extends net.runelite.client.plugins.Plugin implements Render
 			return true;
 		}
 
+		if (config.showFriends() && otherPlayer.isFriend())
+		{
+			return true;
+		}
+
+		if (config.showClanMembers() && otherPlayer.isClanMember())
+		{
+			return true;
+		}
+
 		int myCombatLevel = localPlayer.getCombatLevel();
 		int otherCombatLevel = otherPlayer.getCombatLevel();
 
@@ -69,7 +103,13 @@ public class Plugin extends net.runelite.client.plugins.Plugin implements Render
 			return true;
 		}
 
-		return otherCombatLevel <= myCombatLevel;
+		// If they are using the level range, check the other player level within the range given
+		if (config.useLevelRange())
+		{
+			return otherCombatLevel >= config.combatLevelMinimum() && otherCombatLevel <= config.combatLevelMaximum();
+		}
+
+		return otherCombatLevel <= myCombatLevel + config.levelTolerance();
 	}
 
 	@Provides
@@ -77,4 +117,5 @@ public class Plugin extends net.runelite.client.plugins.Plugin implements Render
 	{
 		return configManager.getConfig(Config.class);
 	}
+
 }
