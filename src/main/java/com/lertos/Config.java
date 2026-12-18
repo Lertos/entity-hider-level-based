@@ -1,11 +1,10 @@
-package com.example;
+package com.lertos;
 
-import net.runelite.client.config.Config;
 import net.runelite.client.config.ConfigGroup;
 import net.runelite.client.config.ConfigItem;
 
-@ConfigGroup("example")
-public interface ExampleConfig extends Config
+@ConfigGroup("CombatLevelHider")
+public interface Config extends net.runelite.client.config.Config
 {
 	@ConfigItem(
 		keyName = "greeting",
