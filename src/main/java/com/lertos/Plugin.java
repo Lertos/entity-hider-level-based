@@ -4,14 +4,10 @@ import com.google.inject.Provides;
 import javax.inject.Inject;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.*;
-import net.runelite.api.events.GameStateChanged;
 import net.runelite.client.callback.RenderCallback;
 import net.runelite.client.callback.RenderCallbackManager;
 import net.runelite.client.config.ConfigManager;
-import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.plugins.PluginDescriptor;
-import com.google.inject.Provides;
-import net.runelite.client.config.ConfigManager;
 
 @Slf4j
 @PluginDescriptor(
@@ -56,7 +52,7 @@ public class Plugin extends net.runelite.client.plugins.Plugin implements Render
 		return WorldType.isPvpWorld(client.getWorldType());
 	}
 
-	private boolean isInPvpArea()
+	private boolean isRestrictedArea()
 	{
 		return isInWilderness() || isInPvpWorld();
 	}
@@ -70,7 +66,7 @@ public class Plugin extends net.runelite.client.plugins.Plugin implements Render
 			return true;
 		}
 
-		if (config.disableInPvp() && isInPvpArea())
+		if (isRestrictedArea())
 		{
 			return true;
 		}

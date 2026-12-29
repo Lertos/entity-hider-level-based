@@ -30,23 +30,12 @@ public interface Config extends net.runelite.client.config.Config
 		return true;
 	}
 
-	@ConfigItem(
-			keyName = "disableInPvp",
-			name = "Disable in PvP",
-			description = "Always show players in the Wilderness or on PvP worlds",
-			position = 3
-	)
-	default boolean disableInPvp()
-	{
-		return true;
-	}
-
 	@Range(min = 0, max = 126)
 	@ConfigItem(
 			keyName = "levelTolerance",
 			name = "Combat level tolerance",
 			description = "Additional combat levels allowed above yours",
-			position = 4
+			position = 3
 	)
 	default int levelTolerance()
 	{
@@ -57,7 +46,7 @@ public interface Config extends net.runelite.client.config.Config
 			keyName = "useLevelRange",
 			name = "Use Level Range",
 			description = "Uses only the level ranges below to determine which levels to show. Does not work with the level tolerance",
-			position = 5
+			position = 4
 	)
 	default boolean useLevelRange()
 	{
@@ -69,7 +58,7 @@ public interface Config extends net.runelite.client.config.Config
 			keyName = "combatLevelMinimum",
 			name = "Minimum Combat Level",
 			description = "Used with the Maximum Combat Level setting to show a range.",
-			position = 6
+			position = 5
 	)
 	default int combatLevelMinimum()
 	{
@@ -81,7 +70,7 @@ public interface Config extends net.runelite.client.config.Config
 			keyName = "combatLevelMaximum",
 			name = "Maximum Combat Level",
 			description = "Used with the Minimum Combat Level setting to show a range.",
-			position = 7
+			position = 6
 	)
 	default int combatLevelMaximum()
 	{
